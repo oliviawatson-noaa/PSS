@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Subscription Services</title>
+<meta name="claude:search" content="Space weather product subscription services page listing alerts, warnings, watches and forecasts by category (X-ray flux, radio burst, geomagnetic, electron and proton flux, forecasts), restyled in the new weather.gov look with cards, scale badges and a customer growth chart.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--mono:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;--ink:#1b1b1b;--muted:#565c65;--navy:#162e51;--blue:#005ea2;--card:#fff;--soft:#f0f4f9;--line:#dfe1e2;--bg:#f1f3f6;--frame:#a9aeb1;
+--g:#2e8540;--y:#fdb81e;--o:#e66f0e;--r:#d54309;--dr:#9c1b1b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f0f0f0;--muted:#b0b7bf;--navy:#9bc3ee;--blue:#8fc2ff;--card:#1f2a3a;--soft:#17202d;--line:#3a4658;--bg:#111822;--frame:#6b7280}}
+:root[data-theme="dark"]{--ink:#f0f0f0;--muted:#b0b7bf;--navy:#9bc3ee;--blue:#8fc2ff;--card:#1f2a3a;--soft:#17202d;--line:#3a4658;--bg:#111822;--frame:#6b7280}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:16px}
+.frame{max-width:1100px;margin:0 auto;border:2px solid var(--frame);padding:24px;background:var(--bg)}
+.title{font-size:.8rem;letter-spacing:.12em;font-weight:700;color:var(--muted);margin:0 0 12px;text-transform:uppercase}
+.tabs{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);margin:0 -24px 20px;padding:0 24px;box-shadow:inset 0 -1px 0 var(--line)}
+.tabs a{padding:14px 14px 12px;color:var(--blue);text-decoration:none;font-size:.9rem;font-weight:600}
+.tabs a.on{color:var(--navy);box-shadow:inset 0 -3px 0 var(--blue)}
+.card{background:var(--card);border:0;border-radius:0;padding:24px 28px;margin:0 0 24px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+h2,summary{font-size:1.25rem;color:var(--navy);margin:0;font-weight:700}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"⌃";color:var(--muted);transition:transform .2s}details:not([open]) summary::after{transform:rotate(180deg)}
+details[open] summary{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+p{margin:0 0 12px;color:var(--ink)}p.sub{color:var(--muted);font-size:.95rem}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:9px 20px;border-radius:6px;font-weight:700;text-decoration:none;font-size:.95rem}
+.chart{width:100%;height:auto;display:block}.chart text{fill:var(--muted);font:11px var(--mono)}
+.legend{font:.85rem var(--mono);color:var(--muted);display:flex;gap:28px;margin-top:8px;flex-wrap:wrap}.legend svg{width:34px;height:10px;margin-right:8px;vertical-align:middle}
+.wrap{overflow-x:auto;margin:6px 0 4px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+th{color:var(--muted);text-align:left;padding:8px 14px 8px 0;font:400 .75rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+td{padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:first-child td{border-top:0}
+td:first-child,td.code{font:400 .85rem var(--mono);color:var(--navy);white-space:nowrap}
+.b{display:inline-block;min-width:34px;text-align:center;padding:2px 8px;border-radius:6px;font-weight:700;font-size:.8rem;color:#fff;margin-right:4px}
+.s1{background:var(--g)}.s2{background:var(--y);color:#1b1b1b}.s3{background:var(--o)}.s4{background:var(--r)}.s5{background:var(--dr)}
+</style></head><body>
+<div class="frame">
+<h1 class="title">Subscription Services</h1>
+<nav class="tabs"><a href="#about">About</a><a href="#xray">X-ray Flux</a><a href="#radio">Radio Burst</a><a href="#geo">Geomagnetic</a><a href="#elec">Electron Flux</a><a href="#proton">Proton Flux</a><a href="#fc">Forecasts</a><a href="#adv">Advisories</a></nav>
+
+<section class="card"><h2>Customer Growth and Solar Cycle</h2><p class="sub">SWPC Product Subscription Service</p>
+<div id="chart"></div></section>
+
+<section class="card" id="about"><h2 style="margin-bottom:12px">About Product Subscription Services</h2>
+<p>SWPC provides a wide range of alerts, warnings, watches and forecasts you can receive through e-mail within moments of being issued. The sections below provide an overview of the categories of events for which products are available and then provide brief listings of the individual products.</p>
+<p>When you're ready to subscribe, the button below will take you to our registration form. Existing users may also unsubscribe (after logging in) and retrieve lost passwords at the same site.</p><a class="btn" href="#">Subscribe Now ›</a></section>
+
+<div id="out"></div>
+</div>
+<script>
+const B=(c,t)=>`<span class="b s${c}">${t}</span>`;
+const S=[
+{id:"xray",t:"X-ray Flux Alert and Event Summaries",p:["X-ray event products are issued when solar flare intensity exceeds the M5 threshold, or R2 (Moderate) threshold on the NOAA Radio Storm Scale. Because these events can increase by orders of magnitude over very short timescales, an Alert is only issued for exceedance of M5 (R2). Summary messages are issued post-event and will indicate peak intensity, particulars of start, peak, and end times, and location of the source of the solar flare."],h:["Code","Product","WMO Code","NOAA Scale","Impacts"],r:[
+["ALTXMF","ALERT: X-ray Flux exceeded M5","WOXX01",B(2,"R2"),"Loss of HF and degradation of low frequency navigation signals for tens of minutes."],
+["SUMX5","SUMMARY: X-Ray Event exceeded M5","WOXX02",B(2,"R2"),"Loss of HF and degradation of low frequency navigation signals for tens of minutes."],
+["SUMX01","SUMMARY: X-Ray Event exceeded X1","WOXX02",B(3,"R3"),"Wide area loss of HF and degradation of low frequency navigation signals for one hour."],
+["SUMX10","SUMMARY: X-Ray Event exceeded X10","WOXX02",B(4,"R4"),"Loss of HF and outages of low frequency navigation signals for one to two hours."],
+["SUMX20","SUMMARY: X-Ray Event exceeded X20","WOXX02",B(5,"R5"),"Complete HF blackouts and also low frequency navigation signals for several hours."]]},
+{id:"radio",t:"Radio Burst Summaries",p:["Radio burst summaries are issued for several enhancements that can be observed in conjunction with a solar magnetic eruption. The Type II Radio Emission, provided by the USAF's Radio Solar Telescope Network (RSTN), is generally indicative of a coronal mass ejection (CME) accelerating through the outer atmosphere of the Sun.","The 10cm Radio Burst product is issued when 10cm radio observations exceed 100% of the background solar radio noise at this frequency, also known as f10.7."],h:["Code","Product","WMO Code","Impacts"],r:[
+["245MHz","SUMMARY: 245 MHz Radio Emission","","Daily summary of radio interference which can affect critical search and rescue frequencies."],
+["ALTTP2","ALERT: Type II Radio Emission","WOXX04","Occur in loose association with major solar flares and are indicative of a shock wave moving through the solar atmosphere."],
+["ALTTP4","ALERT: Type IV Radio Emission","WOXX04","Associated with some major solar flare events beginning 10 to 20 minutes after the flare maximum, and can last for hours."],
+["SUM10R","SUMMARY: 10 cm Radio Burst","WOXX03","Proxy of solar EUV emission, important for satellite drag."]]},
+{id:"geo",t:"Geomagnetic Warnings, Alerts, and Watches",p:["Because geomagnetic storms can be predicted with some lead time given the transit time of the driving coronal mass ejection (CME) or the predictability of the responsible solar wind feature, several time scales of products are produced.","A Geomagnetic Storm Watch is driven by an impending geomagnetic storm and can cover the event a day through the third day of the forecast period. A Geomagnetic Storm Warning is driven by upstream, in-situ solar wind observations. A Geomagnetic Storm Alert is driven by observed ground-based magnetometer observations and is indicative of a specific storm threshold being reached."],h:["Code","Product","WMO Code","NOAA Scale","Impacts"],r:[
+["ALTK04","ALERT: Geomagnetic K-index of 4","WOXX13","","Minor system effects."],
+["WARK04","WARNING: Geomagnetic K-index of 4 expected","WOXX13","","Minor system effects."],
+["ALTK05","ALERT: Geomagnetic K-index of 5","WOXX11",B(1,"G1"),"Weak power grid fluctuations, minor satellite operations impact."],
+["WARK05","WARNING: Geomagnetic K-index of 5 expected","WOXX11",B(1,"G1"),"Weak power grid fluctuations, minor satellite operations impact."],
+["ALTK06","ALERT: Geomagnetic K-index of 6","WOXX12",B(2,"G2"),"High latitude power systems affected, satellite drag effect, high-latitude aurora."],
+["WARK06","WARNING: Geomagnetic K-index of 6 expected","WOXX12",B(2,"G2"),"High latitude power systems affected, satellite drag effect, high-latitude aurora."],
+["ALTK07","ALERT: Geomagnetic K-index of 7","WOXX14",B(3,"G3"),"Power system voltage effects, satellite surface charging, HF radio, mid-latitude aurora."],
+["WARK07","WARNING: Geomagnetic K-index of 7 or greater","WOXX14",B(3,"G3"),"Power system voltage effects, satellite surface charging, HF radio, mid-latitude aurora."],
+["ALTK08","ALERT: Geomagnetic K-index of 8","WOXX15",B(4,"G4"),"Voltage problems, satellite surface charging, HF and low-frequency communication degraded."],
+["ALTK09","ALERT: Geomagnetic K-index of 9","WOXX16",B(5,"G5"),"Grid system can collapse, extensive satellite surface charging, degraded HF communication and low-frequency navigation."],
+["SUMSUD","SUMMARY: Geomagnetic Sudden Impulse","WOXX10","","Marks the possible beginning of a geomagnetic storm."],
+["WARSLID","WARNING: Geomagnetic Sudden Impulse expected","WOXX10","","Marks the possible beginning of an expected geomagnetic storm."],
+["WATA20","WATCH: Geomagnetic Storm Category G1 Predicted","WOXX20",B(1,"G1"),"Minor system effects."],
+["WATA30","WATCH: Geomagnetic Storm Category G2 Predicted","WOXX21",B(2,"G2"),"Weak power grid fluctuations, minor satellite operation impact."],
+["WATA50","WATCH: Geomagnetic Storm Category G3 Predicted","WOXX22",B(3,"G3"),"High-latitude power systems affected, satellite drag effect, high-latitude aurora."],
+["WATA99","WATCH: Geomagnetic Storm Category G4 or Greater Predicted","WOXX23",B(4,"G4")+" or greater","Grid system can collapse, extensive satellite surface charging, degraded HF communication."]]},
+{id:"elec",t:"Electron Flux Alert",p:["Electron Flux Alerts are issued when the geosynchronous energetic electron levels exceed the event threshold. Impacts associated with this phenomena are generally restricted to satellite deep dielectric charging so satellite owners and operators are the main customer of this product."],h:["Code","Product","WMO Code","Impacts"],r:[["ALTEF3","ALERT: Electron 2 MeV Integral Flux exceeded 1,000 pfu","WOXX30","Possible differential charging and bulk charging effects on satellites."]]},
+{id:"proton",t:"Proton Flux Warnings, Event Alerts, and Summaries",p:["Proton Warnings, Alerts, and Summaries are issued for two different proton energies, 10MeV or greater and 100MeV or greater. The NOAA Solar Radiation Storm Scale (S Scale) is driven by the 10MeV or greater measurement.","Solar Radiation Alerts are issued when observed values at the NOAA GOES satellites exceed thresholds; summaries are issued post-event and indicate peak intensities as well as the particulars of start, peak, and end times."],h:["Code","Product","WMO Code","NOAA Scale","Impacts"],r:[
+["ALTPX1","ALERT: Proton Event 10 MeV Integral Flux exceeded 10 pfu","WOXX32",B(1,"S1"),"Minor impacts."],
+["SUMPX1","SUMMARY: Proton Event 10 MeV Integral Flux exceeded 10 pfu","WOXX32",B(1,"S1"),"Minor impacts."],
+["WARPX1","WARNING: Proton Event 10 MeV Integral Flux above 10 pfu expected","WOXX32",B(1,"S1")+B(5,"S5"),"Minor impacts."],
+["ALTPX2","ALERT: Proton Event 10 MeV Integral Flux exceeded 100 pfu","WOXX32",B(2,"S2"),"Infrequent effects on HF through polar regions and satellite operations."],
+["SUMPX2","SUMMARY: Proton Event 10 MeV Integral Flux exceeded 100 pfu","WOXX32",B(2,"S2"),"Infrequent effects on HF through polar regions and satellite operations."],
+["ALTPX3","ALERT: Proton Event 10 MeV Integral Flux exceeded 1,000 pfu","WOXX32",B(3,"S3"),"Degraded HF at polar regions and navigation position errors, satellite effects on imaging systems and solar panel currents, significant radiation hazard to astronauts on EVA."],
+["SUMPX3","SUMMARY: Proton Event 10 MeV Integral Flux exceeded 1,000 pfu","WOXX32",B(3,"S3"),"Degraded HF at polar regions and navigation position errors, satellite effects on imaging systems and solar panel currents."],
+["ALTPX4","ALERT: Proton Event 10 MeV Integral Flux exceeded 10,000 pfu","WOXX32",B(4,"S4"),"Blackout of HF through the polar regions and navigation position errors over several days, satellite effects, high radiation risk to astronauts on EVA."],
+["SUMPX4","SUMMARY: Proton Event 10 MeV Integral Flux exceeded 10,000 pfu","WOXX32",B(4,"S4"),"Blackout of HF through the polar regions and navigation position errors over several days, high radiation risk to astronauts on EVA."],
+["ALTPX5","ALERT: Proton Event 10 MeV Integral Flux exceeded 100,000 pfu","WOXX32",B(5,"S5"),"No HF in the polar regions and position errors make navigation operations extremely difficult, loss of some satellites possible."],
+["SUMPX5","SUMMARY: Proton Event 10 MeV Integral Flux exceeded 100,000 pfu","WOXX32",B(5,"S5"),"No HF in the polar regions and position errors make navigation operations extremely difficult, loss of some satellites possible."],
+["ALTPC0","ALERT: Proton Event 100 MeV Integral Flux exceeded 1 pfu","WOXX31","","Minor impacts on HF through polar regions and satellite operations."],
+["SUMPC0","SUMMARY: Proton Event 100 MeV Integral Flux exceeded 1 pfu","WOXX31","","Minor impacts on HF through polar regions and satellite operations."],
+["WARPC0","WARNING: Proton Event 100 MeV Integral Flux above 1 pfu expected","WOXX31","","Possible minor impacts on HF through polar regions and satellite operations."]]},
+{id:"fc",t:"Forecasts and Summaries",p:["The forecast and summary products listed below are produced by SWPC on a regular schedule. The Forecast Discussion and 3-Day Forecast are issued twice per day and are designed to supersede the Report of Solar Geophysical Activity (RSGA)."],h:["Product","WMO Code","Impacts"],r:[
+["Geophysical Alert Message (WWV)","FOUS04","Issued every 3 hours (at 0000, 0300, 0600, 0900, 1200, 1500, 1800, and 2100 UTC). Updates are more frequent when activity warrants."],
+["NOAA 3-Day Forecast","FXXX10","Plain language 3-day forecast product. Issued twice per day."],
+["Forecast Discussion","FXXX12","A free form, technical forecast discussion, with forecast, observations and rationale. Issued twice per day."],
+["NOAA Geomagnetic Forecast","","Provides NOAA estimated Ap index for the previous UT day, NOAA forecast Ap for the current day and next 3 days."],
+["Solar Region Summary (SRS)","AXXX82","A daily report compiled by SWPC about the active solar regions observed during the preceding day."],
+["Solar & Geophysical Activity Summary (SGAS)","AXXX80","A daily brief list of solar and geophysical events for the previous UT day."],
+["Geoalert","FOXX01","A coded message containing a summary of solar-geophysical activity and selected indices for the previous day."],
+["Preliminary Report and Forecast of Solar Geophysical Data (The Weekly)","","Space Weather highlights from the previous week and an outlook for the next 27 days."],
+["Deprecated - Report of Solar Geophysical Activity (RSGA)","FXXX04","The primary daily report prepared by SWPC. It provides a summary and analysis of solar and geomagnetic activity during the previous 24 hours."],
+["Daily Space Weather Indices","AXXX81","A report compiled by SWPC daily listing various parameters for the previous day."],
+["Current Space Weather Indices","AXXX83","A report compiled by SWPC listing solar radio flux, GOES X-ray background, GOES particle fluences, magnetometer K- and A-indices."],
+["Daily Space Weather Summary and Forecast","FXXX01","A report compiled by SWPC daily which provides a summary and analysis of solar and geomagnetic activity during the previous 24 hours and a forecast for the next 3 days."],
+["27-day Space Weather Forecast","FXXX02","A report compiled by SWPC weekly which provides a solar and geomagnetic forecast for the next 27 days."],
+["27-day Space Weather Outlook","FXXX05","A report compiled by SWPC weekly which provides a forecast for the next 27 days listing radio flux, planetary A-index and the largest planetary K-index for each day."],
+["7-day Space Weather Highlights","FXXX06","A report compiled by SWPC weekly which provides highlights of solar and geomagnetic activity for the previous week."]]},
+{id:"adv",t:"Advisories",p:[],h:["Product","Description"],r:[["Space Weather Outlook","Issued Mondays, general descriptions of conditions during the past week and an outlook for the next 7 days."]]}];
+(()=>{const c=[1,2,3,4,5,7,9,11,13,16,19,22,24],s=[120,100,40,15,3,25,80,115,40,8,5,80,150],X=i=>50+i*50,Y=(v,m)=>170-v/m*135;
+const mk=(a,m,col,d)=>`<polyline points="${a.map((v,i)=>X(i)+","+Y(v,m)).join(" ")}" fill="none" stroke="${col}" stroke-width="2"${d?' stroke-dasharray="3 4"':""}/>`+a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v,m)}" r="4" fill="${col}"/>`).join("");
+const L=(col,d)=>`<svg viewBox="0 0 34 10"><line x1="0" x2="34" y1="5" y2="5" stroke="${col}" stroke-width="2"${d?' stroke-dasharray="3 4"':""}/><circle cx="17" cy="5" r="4" fill="${col}"/></svg>`;
+document.getElementById("chart").innerHTML=`<svg class="chart" viewBox="0 0 700 215" role="img" aria-label="Customer growth rising steadily and rising faster after 2010, while the solar cycle sunspot number rises and falls in roughly 11-year cycles, 2000 to 2024">${mk(s,160,"#0b8bd8",1)}${mk(c,26,"var(--navy)")}<line x1="30" x2="670" y1="185" y2="185" stroke="var(--line)"/>${c.map((_,i)=>`<text x="${X(i)}" y="205" text-anchor="middle">${2000+2*i}</text>`).join("")}</svg><div class="legend"><span>${L("var(--navy)")}Customers</span><span>${L("#0b8bd8",1)}Solar cycle (sunspot number)</span></div>`})();
+document.getElementById("out").innerHTML=S.map(s=>`<details class="card" id="${s.id}" open><summary>${s.t}</summary>${s.p.map(x=>`<p>${x}</p>`).join("")}<div class="wrap"><table><thead><tr>${s.h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${s.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`).join("");
+document.querySelectorAll("table").forEach(t=>{const i=[...t.querySelectorAll("th")].findIndex(h=>h.textContent==="WMO Code");if(i>-1)t.querySelectorAll("tbody tr").forEach(r=>r.children[i].classList.add("code"))});
+const A=[...document.querySelectorAll(".tabs a")],sec=A.map(a=>document.querySelector(a.getAttribute("href")));
+const spy=()=>{let k=0;sec.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});A.forEach((a,i)=>a.classList.toggle("on",i===k))};
+addEventListener("scroll",spy,{passive:true});spy();
+</script></body></html>
